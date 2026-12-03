@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yas Staley — Criadora de Conteúdo & Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="creator">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#topo" class="brand" aria-label="Início">
+        <span class="brand__name">YAS STALEY</span>
+        <span class="brand__tag" id="brand-tag">Conteúdo & Direção Visual • @yastaley</span>
+      </a>
+
+      <!-- Alternador Principal -->
+      <div class="mode-switch" role="tablist" aria-label="Alternar área do portfólio">
+        <button
+          class="mode-switch__btn is-active"
+          role="tab"
+          aria-selected="true"
+          data-target="creator"
+        >
+          Criadora de Conteúdo
+        </button>
+        <button
+          class="mode-switch__btn"
+          role="tab"
+          aria-selected="false"
+          data-target="photo"
+        >
+          Fotografia
+        </button>
+        <span class="mode-switch__indicator" aria-hidden="true"></span>
+      </div>
+
+      <a href="#contato" class="btn-outline">Contato</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- =====================================================
+         SEÇÃO 1: CRIADORA DE CONTEÚDO
+    ====================================================== -->
+    <section id="view-creator" class="view is-visible" aria-label="Portfólio Criadora de Conteúdo">
+      <div class="container">
+        <div class="hero">
+          <div class="hero__text">
+            <p class="eyebrow">CRIAÇÃO DE CONTEÚDO • UGC • CAMPANHAS</p>
+            <h1>Narrativas visuais com estética autoral e conexão real.</h1>
+            <p class="lead">
+              Desenvolvimento de conteúdo estratégico, vídeos curtos, campanhas de marca e
+              posicionamento digital com direção criativa minimalista por Yas Staley.
+            </p>
+            <div class="hero__actions">
+              <a href="#projetos-creator" class="btn-primary">Ver campanhas</a>
+              <a href="https://www.instagram.com/yastaley/" target="_blank" rel="noopener" class="link-subtle">@yastaley ↗</a>
+              <a href="https://www.instagram.com/bystaley/" target="_blank" rel="noopener" class="link-subtle">@bystaley ↗</a>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <img
+              src="assets/photo/yastaley.jpg"
+              alt="Retrato editorial de Yas Staley"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <!-- Métricas / Mídia Kit -->
+        <section class="metrics" aria-label="Destaques e números">
+          <div class="metric-card">
+            <span class="metric-card__value">+120K</span>
+            <span class="metric-card__label">Alcance mensal orgânico</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-card__value">4,8%</span>
+            <span class="metric-card__label">Taxa média de engajamento</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-card__value">RJ • SP</span>
+            <span class="metric-card__label">Disponível para campanhas e eventos</span>
+          </div>
+        </section>
+
+        <!-- Projetos de Conteúdo -->
+        <section id="projetos-creator" class="section">
+          <div class="section__head">
+            <h2>Campanhas & Entregas</h2>
+            <p>Seleção de publis, roteiros e produções UGC (@yastaley & @bystaley).</p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="project-card">
+              <div class="project-card__thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                  alt="Campanha Moda & Lifestyle"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card__body">
+                <span class="pill">Reels & Editorial</span>
+                <h3>Lançamento Coleção Outono</h3>
+                <p>Roteiro, captação vertical e edição dinâmica focada em retenção e desejo de marca.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-card__thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80"
+                  alt="Campanha Beleza e Skincare"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card__body">
+                <span class="pill">UGC • Beleza</span>
+                <h3>Rotina Minimalista</h3>
+                <p>Série de vídeos nativos demonstrando textura, aplicação e resultado em luz natural.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-card__thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80"
+                  alt="Cobertura de Evento e Música"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card__body">
+                <span class="pill">Cobertura Real-Time</span>
+                <h3>Bastidores & Festivais</h3>
+                <p>Captação ágil para stories e reels com entrega no mesmo dia e estética cinematográfica.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Formatos de Parceria -->
+        <section class="section">
+          <div class="section__head">
+            <h2>Formatos de Trabalho</h2>
+          </div>
+          <div class="services-list">
+            <div class="service-item">
+              <h3>Publiposts & Reels</h3>
+              <p>Produção completa com publicação em perfil próprio e direito de impulsionamento.</p>
+            </div>
+            <div class="service-item">
+              <h3>Conteúdo UGC</h3>
+              <p>Vídeos e fotos verticais sob medida para os canais oficiais e anúncios da marca.</p>
+            </div>
+            <div class="service-item">
+              <h3>Presença & Cobertura</h3>
+              <p>Cobertura de lançamentos, eventos culturais, camarotes e ativações presenciais.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SEÇÃO 2: FOTOGRAFIA
+    ====================================================== -->
+    <section id="view-photo" class="view" aria-label="Portfólio Fotografia" hidden>
+      <div class="container">
+        <div class="hero hero--compact">
+          <div class="hero__text">
+            <p class="eyebrow">FOTOGRAFIA AUTORAL • PALCO • RETRATOS</p>
+            <h1>Luz, atmosfera e instantes irrepetíveis.</h1>
+            <p class="lead">
+              Olhar documental e editorial para música ao vivo, retratos artísticos e ensaios
+              sob medida por Yas Staley.
+            </p>
+            <div class="hero__actions">
+              <a href="#galeria-foto" class="btn-primary">Explorar galeria</a>
+              <a href="https://www.instagram.com/yastaley.photo/" target="_blank" rel="noopener" class="link-subtle">@yastaley.photo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros da Galeria -->
+        <section id="galeria-foto" class="section">
+          <div class="gallery-toolbar">
+            <h2>Séries Selecionadas</h2>
+            <div class="filters" role="group" aria-label="Filtrar fotografias">
+              <button class="filter-btn is-active" data-filter="all">Todas</button>
+              <button class="filter-btn" data-filter="shows">Shows & Palco</button>
+              <button class="filter-btn" data-filter="editorial">Editorial</button>
+            </div>
+          </div>
+
+          <div class="masonry-grid" id="photo-grid">
+            <figure class="photo-item" data-category="shows">
+              <img
+                src="assets/photo/slash.webp"
+                alt="Palco & Guitarra — Registro ao Vivo"
+                data-caption="Palco & Guitarra — Registro ao Vivo — @yastaley.photo"
+                loading="eager"
+              />
+              <figcaption>Shows & Palco</figcaption>
+            </figure>
+            <figure class="photo-item" data-category="shows">
+              <img
+                src="assets/photo/show-dupla-palco.webp"
+                alt="Performance no Palco — Iluminação Quente"
+                data-caption="Performance no Palco — Iluminação Quente — @yastaley.photo"
+                loading="eager"
+              />
+              <figcaption>Shows & Palco</figcaption>
+            </figure>
+            <figure class="photo-item" data-category="shows">
+              <img
+                src="assets/photo/show-palco-azul.webp"
+                alt="Encerramento no Palco — Luz Azul"
+                data-caption="Encerramento no Palco — Luz Azul — @yastaley.photo"
+                loading="lazy"
+              />
+              <figcaption>Shows & Palco</figcaption>
+            </figure>
+            <figure class="photo-item" data-category="shows">
+              <img
+                src="assets/photo/show-voz-guitarra.webp"
+                alt="Ao Vivo — Voz, Guitarra e Holofotes"
+                data-caption="Ao Vivo — Voz, Guitarra e Holofotes — @yastaley.photo"
+                loading="lazy"
+              />
+
+                <figcaption>Shows & Palco</figcaption>
+            </figure>
+            <figure class="photo-item" data-category="shows">
+              <img
+                src="assets/photo/axel.jpg"
+                alt="Ao Vivo — Voz, Guitarra e Holofotes"
+                data-caption="Ao Vivo — Voz, Guitarra e Holofotes — @yastaley.photo"
+                loading="lazy"
+              />
+
+              <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo1.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+              
+              <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo2.jpg"
+                alt="Retrato minimalista em preto e branco"
+                data-caption="Monocromia I — Retrato Individual (@yastaley.photo)"
+                loading="lazy"
+              />
+             
+                <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo3.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+
+                <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo4.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+
+                <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo5.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+
+                <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo6.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+
+                <figcaption>Editorial</figcaption>
+            </figure>
+
+            <figure class="photo-item" data-category="editorial">
+              <img
+                src="assets/photo/modelo7.jpg"
+                alt="Retrato em estúdio com contraste suave"
+                data-caption="Série Luz Baixa — Estúdio RJ (@yastaley.photo)"
+                loading="lazy"
+              />
+
+              <figcaption>Editorial</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Serviços de Fotografia -->
+        <section class="section">
+          <div class="section__head">
+            <h2>Ensaios & Coberturas</h2>
+          </div>
+          <div class="services-list">
+            <div class="service-item">
+              <h3>Shows & Turnês</h3>
+              <p>Cobertura de palco, camarim e atmosfera com tratamento editorial de cor.</p>
+            </div>
+            <div class="service-item">
+              <h3>Retratos & Posicionamento</h3>
+              <p>Sessões individuais para artistas, profissionais criativos e identidade visual.</p>
+            </div>
+            <div class="service-item">
+              <h3>Lookbooks & Campanhas</h3>
+              <p>Fotografia de produto e moda para marcas independentes e lançamentos.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé / Contato Unificado -->
+  <footer id="contato" class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="eyebrow">DISPONÍVEL PARA NOVOS PROJETOS</p>
+        <h2>Vamos criar algo juntos?</h2>
+        <p class="footer__sub">Envie detalhes sobre a campanha, ensaio ou cobertura desejada.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="mailto:contato@yastaley.com" class="btn-primary">contato@yastaley.com</a>
+        <a href="https://wa.me/5521999999999" target="_blank" rel="noopener" class="btn-outline">WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Yas Staley. Todos os direitos reservados.</span>
+      <div class="footer__socials">
+        <a href="https://www.instagram.com/yastaley/" target="_blank" rel="noopener">@yastaley</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/bystaley/" target="_blank" rel="noopener">@bystaley</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/yastaley.photo/" target="_blank" rel="noopener">@yastaley.photo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para Fotografia -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visualizador de imagem">
+    <button class="lightbox__close" id="lightbox-close" aria-label="Fechar imagem">✕</button>
+    <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
