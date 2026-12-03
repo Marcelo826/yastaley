@@ -43,63 +43,163 @@ document.addEventListener('DOMContentLoaded', () => {
     setMode(initialHash);
   }
 
-  // Filtros da galeria de fotografia
+  // 1. Filtros da galeria de fotografia (sem "Todos" e já aplicando na abertura)
   const filterBtns = document.querySelectorAll('.filter-btn');
   const photoItems = document.querySelectorAll('.photo-item');
 
+  function applyPhotoFilter(category) {
+    if (!category) return;
+
+    filterBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.filter === category);
+    });
+
+    photoItems.forEach((item) => {
+      const match = item.dataset.category === category;
+      item.classList.toggle('is-hidden', !match);
+    });
+  }
+
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const category = btn.dataset.filter;
-
-      filterBtns.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-
-      photoItems.forEach((item) => {
-        const match = category === 'all' || item.dataset.category === category;
-        item.classList.toggle('is-hidden', !match);
-      });
+      applyPhotoFilter(btn.dataset.filter);
     });
   });
 
-  // Lightbox para visualização em tela cheia
+  const defaultFilterBtn =
+    document.querySelector('.filter-btn.is-active') || filterBtns[0];
+  if (defaultFilterBtn) {
+    applyPhotoFilter(defaultFilterBtn.dataset.filter);
+  }
+
+  // 2. Visualização: usa #igModal se existir no HTML; senão abre o #lightbox antigo
+  const igModal = document.getElementById('igModal');
+  const igModalImg = document.getElementById('igModalImg');
+  const igModalLocation = document.getElementById('igModalLocation');
+  const igModalCaption = document.getElementById('igModalCaption');
+  const igModalCommentsList = document.getElementById('igModalCommentsList');
+  const igModalDate = document.getElementById('igModalDate');
+  const igModalLink = document.getElementById('igModalLink');
+  const igCloseBtn = document.querySelector('.ig-close-btn');
+  const igBackdrop = document.querySelector('.ig-modal-backdrop');
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
 
-  photoItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = img.dataset.caption || img.alt;
+  const postDetailsByFile = {
+    // 'slash.jpg': {
+    //   location: 'Rio de Janeiro, Brasil',
+    //   caption: 'Slash ao vivo — luz, contraste e peso no palco.',
+    //   date: 'NOVEMBRO 2026',
+    //   igUrl: 'https://www.instagram.com/yastaley.photo/',
+    //   comments: [
+    //     { user: 'rockscene.br', text: 'Registro absurdo!' }
+    //   ]
+    // }
+  };
+
+  function openPhotoViewer(item) {
+    const img = item.querySelector('img');
+    if (!img) return;
+
+    const src = img.currentSrc || img.getAttribute('src') || '';
+    if (!src) return;
+
+    const fileName = src.split('/').pop()?.split('?')[0] || '';
+    const extra = postDetailsByFile[fileName] || {};
+    const captionText =
+      item.dataset.caption ||
+      img.dataset.caption ||
+      extra.caption ||
+      img.alt ||
+      'Registro autoral por @yastaley.photo';
+
+    // Prioriza o modal estilo Instagram se ele estiver presente no HTML
+    if (igModal && igModalImg) {
+      igModalImg.src = src;
+      igModalImg.alt = img.alt || 'Fotografia por @yastaley.photo';
+
+      if (igModalLocation) {
+        igModalLocation.textContent =
+          item.dataset.location || extra.location || 'Rio de Janeiro • São Paulo';
+      }
+      if (igModalCaption) {
+        igModalCaption.textContent = captionText;
+      }
+      if (igModalDate) {
+        igModalDate.textContent = item.dataset.date || extra.date || '2026';
+      }
+      if (igModalLink) {
+        igModalLink.href =
+          item.dataset.igUrl ||
+          extra.igUrl ||
+          'https://www.instagram.com/yastaley.photo/';
+      }
+      if (igModalCommentsList) {
+        igModalCommentsList.innerHTML = '';
+        (extra.comments || []).forEach((c) => {
+          const div = document.createElement('div');
+          div.className = 'ig-single-comment';
+          div.innerHTML = `<strong>${c.user}</strong><span>${c.text}</span>`;
+          igModalCommentsList.appendChild(div);
+        });
+      }
+
+      igModal.classList.add('active');
+      igModal.setAttribute('aria-hidden', 'false');
+      body.style.overflow = 'hidden';
+      return;
+    }
+
+    // Fallback para o lightbox já existente no HTML
+    if (lightbox && lightboxImg) {
+      lightboxImg.src = src;
+      lightboxImg.alt = img.alt || '';
+      if (lightboxCaption) {
+        lightboxCaption.textContent = captionText;
+      }
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
-    });
-  });
-
-  function closeLightbox() {
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    lightboxImg.src = '';
+      body.style.overflow = 'hidden';
+    }
   }
 
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+  function closePhotoViewer() {
+    if (igModal) {
+      igModal.classList.remove('active');
+      igModal.setAttribute('aria-hidden', 'true');
+      if (igModalImg) igModalImg.src = '';
+    }
+    if (lightbox) {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (lightboxImg) lightboxImg.src = '';
+    }
+    body.style.overflow = '';
+  }
+
+  photoItems.forEach((item) => {
+    item.style.cursor = 'pointer';
+    item.addEventListener('click', () => openPhotoViewer(item));
   });
+
+  if (igCloseBtn) igCloseBtn.addEventListener('click', closePhotoViewer);
+  if (igBackdrop) igBackdrop.addEventListener('click', closePhotoViewer);
+  if (lightboxClose) lightboxClose.addEventListener('click', closePhotoViewer);
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closePhotoViewer();
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
-      closeLightbox();
+    if (e.key === 'Escape') {
+      const igOpen = igModal?.classList.contains('active');
+      const lbOpen = lightbox?.classList.contains('is-open');
+      if (igOpen || lbOpen) closePhotoViewer();
     }
   });
-
-
-
-
-
-
-
-  
 });
